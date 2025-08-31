@@ -7,29 +7,34 @@
 
 import SwiftUI
 
+// Daily Quote screen using ZenQuotes API
 struct QuotesView: View {
     @State private var quote: String = "Fetching quote..."
     @State private var author: String = ""
 
     var body: some View {
         VStack(spacing: 20) {
+            // Title
             Text("Daily Quote")
                 .font(.largeTitle)
                 .fontWeight(.bold)
                 .padding()
 
+            // Display quote
             Text("\"\(quote)\"")
                 .font(.title2)
                 .italic()
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
 
+            // Display author if available
             if !author.isEmpty {
                 Text("- \(author)")
                     .font(.subheadline)
                     .foregroundColor(.gray)
             }
 
+            // Refresh button to get a new quote
             Button(action: {
                 fetchQuote()
             }) {
@@ -73,13 +78,12 @@ struct QuotesView: View {
     }
 }
 
-// Quote model
+// Quote model for decoding API response
 struct Quote: Codable {
-    let q: String
-    let a: String
+    let q: String  // quote text
+    let a: String  // author
 }
 
 #Preview {
     QuotesView()
 }
-
