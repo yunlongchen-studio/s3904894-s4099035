@@ -11,19 +11,17 @@ import SwiftUI
 struct MoodTrackerView: View {
     @State private var selectedMood: String = ""
     @State private var moodHistory: [String] = []
+    @State private var isShowingHistory = false
 
-    // List of available mood options
     let moods = ["😊 Happy", "😢 Sad", "😡 Angry", "😴 Tired", "😰 Anxious"]
 
     var body: some View {
         VStack(alignment: .center, spacing: 20) {
-            // Original title section by Stephan
             Text("Mood Tracker")
                 .font(.largeTitle)
                 .fontWeight(.bold)
                 .padding(100)
 
-            // Added functionality by Yunlong
             Text("How are you feeling today?")
                 .font(.headline)
 
@@ -41,22 +39,26 @@ struct MoodTrackerView: View {
                 .padding(.horizontal, 40)
             }
 
-            // Show selected mood
             if !selectedMood.isEmpty {
                 Text("You selected: \(selectedMood)")
                     .font(.subheadline)
                     .padding()
             }
 
-            // Show mood history
-            if !moodHistory.isEmpty {
-                Text("Mood History:")
-                    .font(.subheadline)
-                    .bold()
-                List(moodHistory.reversed(), id: \.self) { mood in
-                    Text(mood)
-                }
-                .frame(height: 200)
+            
+            Button("View Mood History") {
+                isShowingHistory = true
+            }
+            .padding()
+            .foregroundColor(.white)
+            .background(Color.blue)
+            .cornerRadius(8)
+
+            NavigationLink(
+                destination: MoodHistoryView(history: moodHistory),
+                isActive: $isShowingHistory
+            ) {
+                EmptyView()
             }
 
             Spacer()
@@ -64,4 +66,3 @@ struct MoodTrackerView: View {
         .padding()
     }
 }
-
